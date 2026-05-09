@@ -1,0 +1,91 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+body { background: #1a1b2e; color: #e0d6f0; min-height: 100vh; }
+
+.screen { padding: 24px; }
+#login-screen { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+.card {
+    background: #1e1f33; border: 1px solid #3d3f5e; border-radius: 10px;
+    padding: 16px; margin: 8px 0; max-width: 640px; width: 100%;
+}
+#login-screen .card { max-width: 380px; text-align: center; }
+
+h1 { font-size: 22px; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+h2 { font-size: 12px; font-weight: 600; color: #a9abcf; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.6px; }
+
+input, select {
+    width: 100%; padding: 10px 12px; margin: 5px 0 12px;
+    border: 1px solid #44475f; border-radius: 8px;
+    background: #2a2b40; color: #e0d6f0; font-size: 14px;
+}
+input:focus, select:focus { border-color: #7c4dff; outline: none; }
+
+button {
+    padding: 8px 18px; font-size: 13px; font-weight: 500;
+    background: #2a2b40; color: #d0c0f0; border: 1px solid #44475f;
+    border-radius: 8px; cursor: pointer; margin: 2px; transition: all 0.2s;
+}
+button:hover { background: #3d3f5e; }
+button.primary { background: #7c4dff; border-color: #7c4dff; color: #fff; }
+button.primary:hover { background: #926dff; }
+button.ghost { background: transparent; border-color: transparent; color: #a9abcf; }
+button.ghost:hover { background: #2a2b40; color: #e0d6f0; }
+button.danger { background: #dc2626; border-color: #ef4444; color: #fff; }
+button.danger:hover { background: #ef4444; }
+
+a { color: #7c4dff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.error { color: #f87171; margin-top: 8px; font-size: 13px; }
+.success { color: #6ee7b7; }
+
+#models-list { margin-top: 6px; }
+.model-item {
+    background: #2a2b40; border: 1px solid #3d3f5e; border-radius: 8px;
+    padding: 10px 14px; margin: 4px 0; cursor: pointer; font-size: 13px;
+    transition: all 0.2s;
+}
+.model-item:hover { border-color: #7c4dff; }
+.model-item.selected { border-color: #7c4dff; background: #1e1f33; }
+
+.param-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.param-row label { font-size: 13px; color: #a9abcf; min-width: 100px; }
+.param-row input, .param-row select { width: 160px; margin: 0; }
+.param-row button { white-space: nowrap; }
+
+.info-text { font-size: 12px; color: #8b7ab8; margin-top: 4px; line-height: 1.4; }
+
+.job-item {
+    background: #2a2b40; border: 1px solid #3d3f5e; border-radius: 8px;
+    padding: 8px 12px; margin: 4px 0; display: flex;
+    justify-content: space-between; align-items: center; font-size: 13px;
+}
+.job-status { font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 500; }
+.job-status.queued { background: #3d3f5e; color: #a9abcf; }
+.job-status.processing { background: #eab308; color: #000; }
+.job-status.completed { background: #6ee7b7; color: #000; }
+.job-status.failed { background: #f87171; color: #fff; }
+
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+#upload-status, #slice-status { margin-top: 6px; font-size: 13px; }
+
+.logout-btn {
+    background: #dc2626; border: 1px solid #ef4444; border-radius: 8px;
+    color: #fff; padding: 8px 18px; font-size: 13px; cursor: pointer; transition: all 0.2s;
+}
+.logout-btn:hover { background: #ef4444; }
+
+/* Модальные окна */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center;
+    z-index: 100; backdrop-filter: blur(4px);
+}
+.modal-content {
+    background: #1e1f33; border: 1px solid #3d3f5e; border-radius: 12px;
+    padding: 24px; max-width: 380px; width: 100%;
+    animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+.modal-content h2 { margin-bottom: 14px; }
+.modal-content button { margin-top: 6px; }

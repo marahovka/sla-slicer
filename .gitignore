@@ -1,0 +1,11 @@
+build/
+data/
+*.sl1
+*.exe
+*.dll
+*.o
+*.a
+*.ico
+*.png
+moc_*
+*.moc
